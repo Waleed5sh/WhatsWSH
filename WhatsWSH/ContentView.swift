@@ -70,8 +70,10 @@ struct ContentView: View {
             }.tabItem { Label("Vault", systemImage: "lock.shield") }
 
             NavigationStack {
-                List(Array(store.activity.enumerated()), id: \.offset) { _, entry in
-                    Label(entry, systemImage: "checkmark.circle")
+                List {
+                    ForEach(Array(store.activity.enumerated()), id: \.offset) { item in
+                        Label(item.element, systemImage: "checkmark.circle")
+                    }
                 }.navigationTitle("Activity")
             }.tabItem { Label("Activity", systemImage: "clock.arrow.circlepath") }
         }
