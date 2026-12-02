@@ -1,11 +1,21 @@
-# WhatsWSH
+# Whats WSH iOS v0.4 — Native SwiftUI starter
 
-SwiftUI prototype for local privacy preferences and device-authenticated vault UI.
+This repository contains a native iOS SwiftUI prototype.
 
-> Important: This app is a standalone prototype. It does not connect to WhatsApp and cannot modify WhatsApp read receipts, online status, or other in-app behavior on iOS.
+## Included
+- Home, Privacy, Vault, and Activity tabs
+- Local preference persistence with UserDefaults
+- Device authentication with Face ID / passcode through LocalAuthentication
+- Local activity log
+
+## Important limitations
+- This standalone app does not connect to WhatsApp.
+- It cannot change WhatsApp read receipts, online status, or last seen on iOS.
+- The Vault is currently an authentication demo; encrypted file storage is not implemented.
+- The workflow produces an unsigned IPA container only. It is not installable until signed with a valid Apple certificate and provisioning profile.
 
 ## Build
+Open `WhatsWSH.xcodeproj` in Xcode, select an iOS simulator or signed device target, then build.
 
-Open `WhatsWSH.xcodeproj` in Xcode and build for an iOS simulator or a properly signed device target.
-
-The GitHub Actions workflow in `.github/workflows/build-unsigned-ipa.yml` attempts an unsigned archive/package. An unsigned IPA is not directly installable on a normal iPhone; it must be signed with a valid provisioning profile and certificate.
+## Cloud build
+The GitHub Actions workflow at `.github/workflows/build-unsigned-ipa.yml` runs on pushes to `main`. It packages `WhatsWSH-unsigned.ipa` as the artifact `WhatsWSH-unsigned-ipa`.
