@@ -21,7 +21,9 @@ struct ContentView: View {
                             Label("Local activity log", systemImage: "clock")
                         }
                     }.padding()
-                }.navigationTitle("Overview")
+                }
+                .safeAreaPadding(.bottom, 96)
+                .navigationTitle("Overview")
             }.tabItem { Label("Home", systemImage: "square.grid.2x2") }
 
             NavigationStack {
